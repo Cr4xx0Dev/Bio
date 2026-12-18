@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Link-Hub • Material 3 Expressive Monochrome</title>
+
+  <!-- Google Fonts & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-blur: 0px;
+      --bg-image: none;
+    }
+
+    /* Dark Mode (Default) */
+    [data-theme="dark"] {
+      --bg-color: #111111;
+      --md-sys-color-surface: #1E1E1E;
+      --md-sys-color-surface-variant: #262626;
+      --md-sys-color-surface-container: #262626;
+      --md-sys-color-surface-container-high: #323232;
+      --md-sys-color-on-surface: #E3E3E3;
+      --md-sys-color-on-surface-variant: #C4C4C4;
+      --md-sys-color-outline: #474747;
+      --md-sys-color-outline-variant: #2E2E2E;
+      --md-sys-color-primary: #FFFFFF;
+      --md-sys-color-on-primary: #111111;
+      --md-sys-color-primary-container: #333333;
+      --md-sys-color-on-primary-container: #F0F0F0;
+      --md-sys-color-error: #FFB4AB;
+    }
+
+    /* Light Mode */
+    [data-theme="light"] {
+      --bg-color: #F4F4F6;
+      --md-sys-color-surface: #FFFFFF;
+      --md-sys-color-surface-variant: #EFEFF3;
+      --md-sys-color-surface-container: #E8E8EC;
+      --md-sys-color-surface-container-high: #DEDEDE;
+      --md-sys-color-on-surface: #1A1A1A;
+      --md-sys-color-on-surface-variant: #555555;
+      --md-sys-color-outline: #CCCCCC;
+      --md-sys-color-outline-variant: #DDDDDD;
+      --md-sys-color-primary: #1A1A1A;
+      --md-sys-color-on-primary: #FFFFFF;
+      --md-sys-color-primary-container: #E0E0E4;
+      --md-sys-color-on-primary-container: #1A1A1A;
+      --md-sys-color-error: #BA1A1A;
+    }
+
+    /* Color Theme Overrides */
+    [data-color-theme="oled"] {
+      --bg-color: #000000;
+      --md-sys-color-surface: #0A0A0A;
+      --md-sys-color-surface-container: #141414;
+      --md-sys-color-surface-container-high: #1F1F1F;
+    }
+
+    [data-color-theme="slate"] {
+      --md-sys-color-primary: #90CAF9;
+      --md-sys-color-primary-container: #1E3A5F;
+      --md-sys-color-on-primary-container: #E3F2FD;
+    }
+
+    [data-color-theme="zinc"] {
+      --md-sys-color-primary: #D4D4D8;
+      --md-sys-color-primary-container: #27272A;
+      --md-sys-color-on-primary-container: #FAFAFA;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Roboto Flex', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-color);
+      background-image: var(--bg-image);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--md-sys-color-on-surface);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .bg-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      backdrop-filter: blur(var(--bg-blur));
+      -webkit-backdrop-filter: blur(var(--bg-blur));
+      background-color: rgba(17, 17, 17, 0.4);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .watermark {
+      position: fixed;
+      bottom: 16px;
+      right: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--md-sys-color-on-surface);
+      opacity: 0.35;
+      z-index: 50;
+      pointer-events: none;
+      user-select: none;
+      text-transform: uppercase;
+    }
+
+    .app-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+      background: var(--md-sys-color-surface);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 24px;
+      padding: 28px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+    }
+
+    /* Slider Viewport für Main Menu -> Mehr Links */
+    .views-viewport {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .views-track {
+      display: flex;
+      width: 200%;
+      transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .views-track.show-more {
+      transform: translateX(-50%);
+    }
+
+    .view-panel {
+      width: 50%;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding: 0 2px;
+      transition: opacity 320ms ease;
+    }
+
+    .views-track:not(.show-more) #viewMore {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .views-track.show-more #viewMain {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .profile-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .avatar-container {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      background-color: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 2px solid var(--md-sys-color-outline);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .avatar-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .banner-container {
+      width: 100%;
+      height: 100px;
+      border-radius: 16px;
+      overflow: hidden;
+      display: none;
+      position: relative;
+      border: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    .banner-container.visible {
+      display: block;
+    }
+
+    .banner-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      mask-image: linear-gradient(to left, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
+      -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
+    }
+
+    .profile-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--md-sys-color-primary);
+    }
+
+    .profile-bio {
+      font-size: 0.9rem;
+      color: var(--md-sys-color-on-surface-variant);
+      line-height: 1.4;
+      max-width: 340px;
+    }
+
+    .links-container {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 12px 16px;
+      background-color: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface);
+      border-radius: 16px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      position: relative;
+      overflow: hidden;
+      transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 200ms ease, border-color 200ms ease;
+    }
+
+    .link-card.has-banner {
+      padding: 0;
+      min-height: 64px;
+    }
+
+    /* Bild faded von RECHTS (sichtbar) nach LINKS (transparent) langsam aus */
+    .link-card-bg {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 78%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.72;
+      z-index: 0;
+      pointer-events: none;
+      mask-image: linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 35%, rgba(0,0,0,0.2) 72%, rgba(0,0,0,0) 100%);
+      -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 35%, rgba(0,0,0,0.2) 72%, rgba(0,0,0,0) 100%);
+    }
+
+    .link-card.featured {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-color: var(--md-sys-color-outline);
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px) scale(1.01);
+      background-color: var(--md-sys-color-surface-container-high);
+      border-color: var(--md-sys-color-outline);
+    }
+
+    .link-content {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+      padding: 12px 16px;
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .link-content-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.45);
+    }
+
+    .link-icon {
+      font-size: 22px;
+    }
+
+    .arrow-icon {
+      font-size: 18px;
+      opacity: 0.7;
+    }
+
+    /* Mehr-Button & Zurück-Header */
+    .more-nav-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background-color: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .more-nav-btn:hover {
+      transform: translateY(-1px);
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-primary);
+      border-color: var(--md-sys-color-outline);
+    }
+
+    .more-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    .more-back-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 180ms ease, transform 180ms ease;
+    }
+
+    .more-back-btn:hover {
+      background: var(--md-sys-color-surface-container-high);
+      transform: translateX(-2px);
+    }
+
+    .more-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--md-sys-color-primary);
+    }
+
+    /* Footer Social Icons Row */
+    .footer-social-icons {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      flex-wrap: wrap;
+    }
+
+    .social-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      background-color: var(--md-sys-color-surface-container);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      color: var(--md-sys-color-on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 18px;
+      transition: transform 200ms ease, background-color 200ms ease, color 200ms ease;
+    }
+
+    .social-icon-btn:hover {
+      transform: scale(1.15);
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-primary);
+    }
+
+    /* Settings Icon-Only Button (Bottom Left) */
+    .admin-fab {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 100;
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border: 1px solid var(--md-sys-color-outline);
+      border-radius: 9999px;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      transition: transform 200ms ease, background-color 200ms ease;
+    }
+
+    .admin-fab:hover {
+      transform: scale(1.1);
+      background-color: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-primary);
+    }
+
+    .admin-fab .material-symbols-outlined {
+      font-size: 24px;
+    }
+
+    /* Modals (Admin & Cropper) */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 240ms ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #cropModal {
+      z-index: 300;
+    }
+
+    .admin-modal {
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      background: var(--md-sys-color-surface-variant);
+      border: 1px solid var(--md-sys-color-outline);
+      border-radius: 24px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .admin-header h2 {
+      font-size: 1.25rem;
+      color: var(--md-sys-color-primary);
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      color: var(--md-sys-color-on-surface);
+      cursor: pointer;
+      font-size: 22px;
+      padding: 6px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:hover {
+      background-color: var(--md-sys-color-surface-container-high);
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--md-sys-color-surface);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .admin-tab {
+      flex: 1;
+      min-width: 90px;
+      background: none;
+      border: none;
+      padding: 8px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: var(--md-sys-color-on-surface-variant);
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .admin-tab.active {
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-primary);
+    }
+
+    .tab-content {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-content.active {
+      display: flex;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .form-control {
+      background: var(--md-sys-color-surface);
+      border: 1px solid var(--md-sys-color-outline);
+      color: var(--md-sys-color-on-surface);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .btn-primary {
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      border: none;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+      border: 1px solid var(--md-sys-color-outline);
+      padding: 10px 16px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-danger {
+      background: #410002;
+      color: var(--md-sys-color-error);
+      border: 1px solid #8C0009;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .link-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--md-sys-color-surface);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      padding: 8px 10px;
+      border-radius: 10px;
+      gap: 8px;
+    }
+
+    .link-item-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .link-item-info span.title-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .badge {
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface-variant);
+      white-space: nowrap;
+    }
+
+    .link-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-action-btn {
+      background: var(--md-sys-color-surface-container);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      color: var(--md-sys-color-on-surface);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .checkbox-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--md-sys-color-primary);
+    }
+
+    /* Bild-Cropper Modal */
+    .crop-modal {
+      width: 100%;
+      max-width: 500px;
+      background: var(--md-sys-color-surface-variant);
+      border: 1px solid var(--md-sys-color-outline);
+      border-radius: 24px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+    }
+
+    .crop-stage {
+      width: 100%;
+      height: 290px;
+      background: #0d0d0d;
+      border-radius: 16px;
+      border: 1px solid var(--md-sys-color-outline);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .crop-stage:active {
+      cursor: grabbing;
+    }
+
+    #cropCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .crop-hint {
+      font-size: 0.78rem;
+      color: var(--md-sys-color-on-surface-variant);
+      text-align: center;
+    }
+
+    .crop-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .crop-preview-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--md-sys-color-primary);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border: 1px solid var(--md-sys-color-outline);
+      padding: 10px 18px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+      z-index: 400;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-backdrop" id="bgBackdrop"></div>
+  <div class="watermark">ToxicLemon</div>
+  <div class="toast" id="toastMsg">Gespeichert!</div>
+
+  <main class="app-card">
+    <div class="views-viewport">
+      <div class="views-track" id="viewsTrack">
+
+        <!-- Pfad 1: Hauptmenü -->
+        <section class="view-panel" id="viewMain">
+          <div class="banner-container" id="displayBanner">
+            <img id="bannerImg" src="" alt="Banner">
+          </div>
+
+          <header class="profile-section">
+            <div class="avatar-container" id="displayAvatar">
+              <span class="material-symbols-outlined">person</span>
+            </div>
+            <h1 class="profile-title" id="displayName">Dein Name</h1>
+            <p class="profile-bio" id="displayBio">Developer • Hier findest du all meine wichtigen Kanäle und Projekte.</p>
+          </header>
+
+          <div class="links-container" id="displayLinks"></div>
+
+          <!-- Mehr-Button: schiebt das Hauptmenü animiert nach links -->
+          <button class="more-nav-btn" id="openMoreBtn" onclick="toggleMoreView(true)">
+            <span>Mehr</span>
+            <span class="material-symbols-outlined" style="font-size:20px;">arrow_forward</span>
+          </button>
+        </section>
+
+        <!-- Pfad 2: Mehr Links -->
+        <section class="view-panel" id="viewMore">
+          <div class="more-header">
+            <button class="more-back-btn" onclick="toggleMoreView(false)" title="Zurück">
+              <span class="material-symbols-outlined">arrow_back</span>
+            </button>
+            <h2 class="more-title" id="displayMoreTitle">Mehr Links</h2>
+          </div>
+
+          <div class="links-container" id="displayMoreLinks"></div>
+        </section>
+
+      </div>
+    </div>
+
+    <div class="footer-social-icons" id="footerSocialIcons"></div>
+
+    <footer style="font-size: 0.7rem; color: var(--md-sys-color-outline); text-align: center;">
+      <span>Material 3 Expressive</span>
+    </footer>
+  </main>
+
+  <!-- Settings Button (Icon Only) -->
+  <button class="admin-fab" onclick="openAdminModal()" title="Settings">
+    <span class="material-symbols-outlined">settings</span>
+  </button>
+
+  <!-- Bild-Cropper Modal -->
+  <div class="modal-backdrop" id="cropModal">
+    <div class="crop-modal">
+      <div class="admin-header">
+        <h2 id="cropModalTitle">Bildausschnitt wählen</h2>
+        <button class="icon-btn" onclick="closeCropModal()">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="crop-stage" id="cropStage">
+        <canvas id="cropCanvas"></canvas>
+      </div>
+
+      <p class="crop-hint">Ziehe das Bild mit Maus oder Finger und nutze den Zoom, um den gewünschten Bereich auszuwählen.</p>
+
+      <div class="crop-preview-row">
+        <span class="material-symbols-outlined" style="font-size:20px; opacity:0.7;">zoom_out</span>
+        <input type="range" id="cropZoomSlider" min="1" max="4" step="0.02" value="1" oninput="onCropZoomChange()">
+        <span class="material-symbols-outlined" style="font-size:20px; opacity:0.7;">zoom_in</span>
+      </div>
+
+      <div style="display:flex; gap:10px;">
+        <button class="btn-secondary" onclick="closeCropModal()" style="flex:1;">Abbrechen</button>
+        <button class="btn-primary" onclick="applyCrop()" style="flex:1;">
+          <span class="material-symbols-outlined">crop</span> Übernehmen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings / Admin Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="admin-modal">
+      <div class="admin-header">
+        <h2>Settings & Admin</h2>
+        <button class="icon-btn" onclick="closeAdminModal()">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchTab('settings')">Settings</button>
+        <button class="admin-tab" onclick="switchTab('links')">Links & Icons</button>
+        <button class="admin-tab" onclick="switchTab('profile')">Profil</button>
+        <button class="admin-tab" onclick="switchTab('background')">Hintergrund</button>
+        <button class="admin-tab" onclick="switchTab('json')">JSON / GitHub</button>
+      </div>
+
+      <!-- Tab 1: Settings -->
+      <div class="tab-content active" id="tabSettings">
+        <h3>Darstellung & Design</h3>
+
+        <div class="form-group">
+          <label>Modus (Dark / Light)</label>
+          <select id="settingThemeMode" class="form-control" onchange="updateSettingsLive()">
+            <option value="dark">Dunkel (Dark Mode)</option>
+            <option value="light">Hell (Light Mode)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Farb-Theme / Palette</label>
+          <select id="settingColorTheme" class="form-control" onchange="updateSettingsLive()">
+            <option value="default">Standard Monochrome</option>
+            <option value="oled">OLED Pitch Black (Rein Schwarz)</option>
+            <option value="slate">Slate Blue (Blau-Grau)</option>
+            <option value="zinc">Zinc Minimal</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Titel der 2. Seite („Mehr“-Pfad)</label>
+          <input type="text" id="settingMoreTitle" class="form-control" placeholder="Mehr Links" oninput="updateSettingsLive()">
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--md-sys-color-outline-variant); margin: 6px 0;">
+
+        <h3>Schnell erstellen</h3>
+        <p style="font-size: 0.8rem; color: var(--md-sys-color-on-surface-variant);">
+          Wechsle direkt zum Link-Formular, um einen neuen Link mit Icon und Banner hinzuzufügen.
+        </p>
+        <button class="btn-primary" onclick="switchTab('links'); cancelEdit(); document.getElementById('newLinkTitle').focus();">
+          <span class="material-symbols-outlined">add_circle</span> Neuen Link erstellen
+        </button>
+      </div>
+
+      <!-- Tab 2: Links & Footer Icons Management -->
+      <div class="tab-content" id="tabLinks">
+        <h3>Links & Footer Icons verwalten</h3>
+        <div id="adminLinksList" style="display:flex; flex-direction:column; gap:8px;"></div>
+
+        <hr style="border: 0; border-top: 1px solid var(--md-sys-color-outline-variant); margin: 6px 0;">
+
+        <h3 id="formSectionTitle">Neuen Link hinzufügen</h3>
+        <div class="form-group">
+          <label>Titel (Wählt automatisch das passende Icon)</label>
+          <input type="text" id="newLinkTitle" class="form-control" placeholder="z. B. GitHub oder YouTube" oninput="onNewLinkTitleInput()">
+        </div>
+        <div class="form-group">
+          <label>URL</label>
+          <input type="text" id="newLinkUrl" class="form-control" placeholder="https://...">
+        </div>
+        <div class="form-group">
+          <label>Material Symbol Icon</label>
+          <select id="newLinkIcon" class="form-control">
+            <option value="link">Standard Link (link)</option>
+            <option value="code_blocks">GitHub / Code (code_blocks)</option>
+            <option value="play_circle">YouTube / Video (play_circle)</option>
+            <option value="forum">Discord / Forum (forum)</option>
+            <option value="mail">E-Mail / Kontakt (mail)</option>
+            <option value="send">Telegram / Send (send)</option>
+            <option value="photo_camera">Instagram / Photo (photo_camera)</option>
+            <option value="sports_esports">Gaming / Minecraft (sports_esports)</option>
+            <option value="download">Download / App (download)</option>
+            <option value="terminal">Terminal / Shell (terminal)</option>
+            <option value="laptop">Laptop / Hardware (laptop)</option>
+            <option value="smartphone">Smartphone / Android (smartphone)</option>
+            <option value="rocket_launch">Rocket / Highlight (rocket_launch)</option>
+            <option value="folder">Ordner / Projekt (folder)</option>
+            <option value="star">Stern / Favorit (star)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Wo soll der Link angezeigt werden?</label>
+          <select id="newLinkSection" class="form-control">
+            <option value="main">Hauptseite (Start)</option>
+            <option value="more">2. Seite („Mehr“-Pfad)</option>
+            <option value="footer">Nur in der Fußleiste</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Link-Bild (Faded von rechts nach links aus)</label>
+          <input type="text" id="newLinkBanner" class="form-control" placeholder="https://... oder Datei unten wählen">
+          <input type="file" id="newLinkBannerFile" class="form-control" accept="image/*" onchange="uploadLinkBannerImage(event)" style="margin-top:4px; padding:4px; cursor:pointer;">
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" id="newLinkFeatured">
+          <label for="newLinkFeatured">Als Highlight markieren (Primary Container)</label>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-top: 6px;">
+          <button class="btn-primary" id="saveLinkBtn" onclick="saveLink()" style="flex: 1;">
+            <span class="material-symbols-outlined">add</span> Link hinzufügen
+          </button>
+          <button class="btn-secondary" id="cancelEditBtn" onclick="cancelEdit()" style="display: none;">
+            Abbrechen
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab 3: Profile Settings -->
+      <div class="tab-content" id="tabProfile">
+        <div class="form-group">
+          <label>Name / Titel</label>
+          <input type="text" id="inputName" class="form-control" oninput="updateProfileLive()">
+        </div>
+        <div class="form-group">
+          <label>Bio / Beschreibung</label>
+          <textarea id="inputBio" class="form-control" rows="2" oninput="updateProfileLive()"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Profilbild (URL oder Datei mit Cropper)</label>
+          <input type="text" id="inputAvatar" class="form-control" placeholder="https://..." oninput="updateProfileLive()">
+          <input type="file" class="form-control" accept="image/*" onchange="uploadImage(event, 'avatar')" style="margin-top:4px; padding:4px; cursor:pointer;">
+        </div>
+        <div class="form-group">
+          <label>Haupt-Banner Bild (URL oder Datei mit Cropper)</label>
+          <input type="text" id="inputBanner" class="form-control" placeholder="https://..." oninput="updateProfileLive()">
+          <input type="file" class="form-control" accept="image/*" onchange="uploadImage(event, 'banner')" style="margin-top:4px; padding:4px; cursor:pointer;">
+        </div>
+      </div>
+
+      <!-- Tab 4: Background Settings -->
+      <div class="tab-content" id="tabBackground">
+        <div class="form-group">
+          <label>Hintergrundbild (URL oder Datei mit Cropper)</label>
+          <input type="text" id="inputBgImage" class="form-control" placeholder="https://..." oninput="updateBackgroundLive()">
+          <input type="file" class="form-control" accept="image/*" onchange="uploadImage(event, 'background')" style="margin-top:4px; padding:4px; cursor:pointer;">
+        </div>
+        <div class="form-group">
+          <label>Hintergrund-Farbe (falls kein Bild)</label>
+          <input type="color" id="inputBgColor" class="form-control" value="#111111" onchange="updateBackgroundLive()" style="height: 38px; cursor: pointer;">
+        </div>
+        <div class="form-group">
+          <label>Hintergrund Blur (Weichzeichner)</label>
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <input type="range" id="inputBgBlur" min="0" max="30" value="0" oninput="updateBackgroundLive()" style="flex:1; accent-color: var(--md-sys-color-primary);">
+            <span id="blurValueLabel" style="font-size: 0.8rem; font-weight: 600; width: 36px;">0px</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 5: JSON & GitHub Sync -->
+      <div class="tab-content" id="tabJson">
+        <h3>GitHub & JSON Sync</h3>
+        <p style="font-size: 0.8rem; color: var(--md-sys-color-on-surface-variant);">
+          Ziehe direkt die neueste Konfiguration aus deinem GitHub Repository oder exportiere/importiere deine JSON-Datei.
+        </p>
+
+        <button class="btn-primary" onclick="fetchFromGitHub()">
+          <span class="material-symbols-outlined">cloud_download</span> Neueste Version von GitHub laden
+        </button>
+
+        <button class="btn-secondary" onclick="exportJSON()">
+          <span class="material-symbols-outlined">download</span> Als JSON exportieren
+        </button>
+
+        <div class="form-group" style="margin-top: 4px;">
+          <label>JSON Datei importieren</label>
+          <input type="file" id="importFile" class="form-control" accept=".json" onchange="importJSON(event)" style="padding: 6px; cursor: pointer;">
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    let siteData = {
+      settings: {
+        themeMode: "dark",
+        colorTheme: "default",
+        moreTitle: "Mehr Links"
+      },
+      profile: {
+        name: "Dein Name",
+        bio: "Developer & Designer • Hier findest du all meine wichtigen Kanäle und Projekte.",
+        avatar: "",
+        banner: ""
+      },
+      background: {
+        image: "",
+        color: "#111111",
+        blur: 0
+      },
+      links: [
+        { title: "GitHub", url: "https://github.com", icon: "code_blocks", featured: true, banner: "", section: "main" },
+        { title: "YouTube", url: "https://youtube.com", icon: "play_circle", featured: false, banner: "", section: "main" },
+        { title: "Discord", url: "https://discord.com", icon: "forum", featured: false, banner: "", section: "main" },
+        { title: "E-Mail", url: "mailto:deine@email.de", icon: "mail", featured: false, banner: "", section: "more" }
+      ]
+    };
+
+    let tempLinkBannerBase64 = "";
+    let editingIndex = null;
+    let toastTimer = null;
+
+    // Cropper State
+    const cropState = {
+      img: null,
+      targetType: null,
+      aspect: 1,
+      zoom: 1,
+      offsetX: 0,
+      offsetY: 0,
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+      outW: 512,
+      outH: 512
+    };
+
+    function showToast(message) {
+      const el = document.getElementById('toastMsg');
+      el.textContent = message;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function toggleMoreView(showMore) {
+      const track = document.getElementById('viewsTrack');
+      if (showMore) {
+        track.classList.add('show-more');
+      } else {
+        track.classList.remove('show-more');
+      }
+    }
+
+    function autoDetectIcon(title) {
+      const t = title.toLowerCase();
+      if (t.includes('github') || t.includes('git') || t.includes('code')) return 'code_blocks';
+      if (t.includes('youtube') || t.includes('video') || t.includes('yt')) return 'play_circle';
+      if (t.includes('discord') || t.includes('chat')) return 'forum';
+      if (t.includes('mail') || t.includes('kontakt') || t.includes('@')) return 'mail';
+      if (t.includes('telegram') || t.includes('tg')) return 'send';
+      if (t.includes('instagram') || t.includes('insta')) return 'photo_camera';
+      if (t.includes('game') || t.includes('minecraft')) return 'sports_esports';
+      if (t.includes('download') || t.includes('app')) return 'download';
+      if (t.includes('terminal') || t.includes('shell')) return 'terminal';
+      if (t.includes('laptop') || t.includes('pc')) return 'laptop';
+      if (t.includes('android') || t.includes('phone')) return 'smartphone';
+      return 'link';
+    }
+
+    function onNewLinkTitleInput() {
+      if (editingIndex !== null) return;
+      const titleVal = document.getElementById('newLinkTitle').value;
+      document.getElementById('newLinkIcon').value = autoDetectIcon(titleVal);
+    }
+
+    function getLinkSection(link) {
+      if (link.section) return link.section;
+      return link.onlyInFooter ? 'footer' : 'main';
+    }
+
+    function loadData() {
+      const saved = localStorage.getItem('material_link_hub_data');
+      if (saved) {
+        try {
+          siteData = JSON.parse(saved);
+          if (!siteData.settings) siteData.settings = { themeMode: "dark", colorTheme: "default", moreTitle: "Mehr Links" };
+          if (!siteData.settings.moreTitle) siteData.settings.moreTitle = "Mehr Links";
+          if (siteData.links) {
+            siteData.links.forEach(l => {
+              if (!l.section) l.section = l.onlyInFooter ? 'footer' : 'main';
+            });
+          }
+        } catch (e) {
+          console.error("Fehler beim Laden", e);
+        }
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem('material_link_hub_data', JSON.stringify(siteData));
+      } catch (e) {
+        showToast('Speicher voll – nutze ggf. kleinere Bilder.');
+      }
+    }
+
+    function createLinkCardElement(link) {
+      const a = document.createElement('a');
+      a.href = link.url || "#";
+      a.target = "_blank";
+      a.rel = "noopener";
+
+      const hasBanner = link.banner && link.banner.trim() !== "";
+      a.className = `link-card ${link.featured ? 'featured' : ''} ${hasBanner ? 'has-banner' : ''}`;
+
+      const bannerHtml = hasBanner ? `<img src="${link.banner}" class="link-card-bg" alt="">` : '';
+
+      a.innerHTML = `
+        ${bannerHtml}
+        <div class="link-content">
+          <div class="link-content-left">
+            <span class="material-symbols-outlined link-icon">${link.icon || 'link'}</span>
+            <span>${link.title || 'Link'}</span>
+          </div>
+          <span class="material-symbols-outlined arrow-icon">arrow_forward</span>
+        </div>
+      `;
+      return a;
+    }
+
+    function render() {
+      const mode = siteData.settings.themeMode || "dark";
+      const colTheme = siteData.settings.colorTheme || "default";
+      document.documentElement.setAttribute('data-theme', mode);
+      document.documentElement.setAttribute('data-color-theme', colTheme);
+
+      document.getElementById('displayName').textContent = siteData.profile.name || "Dein Name";
+      document.getElementById('displayBio').textContent = siteData.profile.bio || "";
+      document.getElementById('displayMoreTitle').textContent = siteData.settings.moreTitle || "Mehr Links";
+
+      const avatarContainer = document.getElementById('displayAvatar');
+      if (siteData.profile.avatar && siteData.profile.avatar.trim() !== "") {
+        avatarContainer.innerHTML = `<img src="${siteData.profile.avatar}" alt="Profilbild">`;
+      } else {
+        avatarContainer.innerHTML = `<span class="material-symbols-outlined">person</span>`;
+      }
+
+      const bannerContainer = document.getElementById('displayBanner');
+      const bannerImg = document.getElementById('bannerImg');
+      if (siteData.profile.banner && siteData.profile.banner.trim() !== "") {
+        bannerImg.src = siteData.profile.banner;
+        bannerContainer.classList.add('visible');
+      } else {
+        bannerContainer.classList.remove('visible');
+        bannerImg.src = '';
+      }
+
+      const body = document.body;
+      body.style.backgroundColor = siteData.background.color || "#111111";
+      if (siteData.background.image && siteData.background.image.trim() !== "") {
+        body.style.backgroundImage = `url('${siteData.background.image}')`;
+      } else {
+        body.style.backgroundImage = 'none';
+      }
+      const blurVal = siteData.background.blur || 0;
+      document.documentElement.style.setProperty('--bg-blur', blurVal + 'px');
+      document.getElementById('blurValueLabel').textContent = blurVal + 'px';
+
+      const mainLinksContainer = document.getElementById('displayLinks');
+      const moreLinksContainer = document.getElementById('displayMoreLinks');
+      const footerIconsContainer = document.getElementById('footerSocialIcons');
+      mainLinksContainer.innerHTML = '';
+      moreLinksContainer.innerHTML = '';
+      footerIconsContainer.innerHTML = '';
+
+      let moreCount = 0;
+
+      if (siteData.links) {
+        siteData.links.forEach(link => {
+          const sec = getLinkSection(link);
+          if (sec === 'main') {
+            mainLinksContainer.appendChild(createLinkCardElement(link));
+          } else if (sec === 'more') {
+            moreLinksContainer.appendChild(createLinkCardElement(link));
+            moreCount++;
+          }
+
+          const footerIcon = document.createElement('a');
+          footerIcon.href = link.url || "#";
+          footerIcon.target = "_blank";
+          footerIcon.rel = "noopener";
+          footerIcon.className = 'social-icon-btn';
+          footerIcon.title = link.title;
+          footerIcon.innerHTML = `<span class="material-symbols-outlined" style="font-size:18px;">${link.icon || 'link'}</span>`;
+          footerIconsContainer.appendChild(footerIcon);
+        });
+      }
+
+      if (moreCount === 0) {
+        moreLinksContainer.innerHTML = `<p style="font-size:0.85rem; color:var(--md-sys-color-on-surface-variant); text-align:center; padding:18px 8px;">Noch keine Links auf dieser Seite. Im Admin-Bereich kannst du Links dem „Mehr“-Pfad zuweisen.</p>`;
+      }
+
+      // Admin Links List
+      const adminList = document.getElementById('adminLinksList');
+      adminList.innerHTML = '';
+      if (!siteData.links || siteData.links.length === 0) {
+        adminList.innerHTML = `<p style="font-size:0.8rem; color:var(--md-sys-color-on-surface-variant);">Keine Links vorhanden.</p>`;
+      } else {
+        siteData.links.forEach((link, index) => {
+          const sec = getLinkSection(link);
+          const badgeLabel = sec === 'more' ? 'Mehr' : (sec === 'footer' ? 'Fußleiste' : 'Start');
+          const row = document.createElement('div');
+          row.className = 'link-item-row';
+          row.innerHTML = `
+            <div class="link-item-info">
+              <span class="material-symbols-outlined" style="font-size:18px;">${link.icon || 'link'}</span>
+              <span class="title-text">${link.title}</span>
+              <span class="badge">${badgeLabel}</span>
+            </div>
+            <div class="link-item-actions">
+              <button class="icon-action-btn" onclick="startEditLink(${index})" title="Bearbeiten">
+                <span class="material-symbols-outlined" style="font-size:16px;">edit</span>
+              </button>
+              <button class="icon-action-btn" onclick="moveLink(${index}, -1)" title="Nach oben" ${index === 0 ? 'style="opacity:0.3; pointer-events:none;"' : ''}>
+                <span class="material-symbols-outlined" style="font-size:16px;">arrow_upward</span>
+              </button>
+              <button class="icon-action-btn" onclick="moveLink(${index}, 1)" title="Nach unten" ${index === siteData.links.length - 1 ? 'style="opacity:0.3; pointer-events:none;"' : ''}>
+                <span class="material-symbols-outlined" style="font-size:16px;">arrow_downward</span>
+              </button>
+              <button class="btn-danger" onclick="deleteLink(${index})" title="Löschen">
+                <span class="material-symbols-outlined" style="font-size:14px;">delete</span>
+              </button>
+            </div>
+          `;
+          adminList.appendChild(row);
+        });
+      }
+
+      document.getElementById('settingThemeMode').value = mode;
+      document.getElementById('settingColorTheme').value = colTheme;
+      document.getElementById('settingMoreTitle').value = siteData.settings.moreTitle || "Mehr Links";
+      document.getElementById('inputName').value = siteData.profile.name || "";
+      document.getElementById('inputBio').value = siteData.profile.bio || "";
+      document.getElementById('inputAvatar').value = siteData.profile.avatar || "";
+      document.getElementById('inputBanner').value = siteData.profile.banner || "";
+      document.getElementById('inputBgImage').value = siteData.background.image || "";
+      document.getElementById('inputBgColor').value = siteData.background.color || "#111111";
+      document.getElementById('inputBgBlur').value = blurVal;
+    }
+
+    function openAdminModal() {
+      document.getElementById('adminModal').classList.add('open');
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.remove('open');
+      saveData();
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+      const tabsMap = { 'settings': 0, 'links': 1, 'profile': 2, 'background': 3, 'json': 4 };
+      const contentsMap = { 'settings': 'tabSettings', 'links': 'tabLinks', 'profile': 'tabProfile', 'background': 'tabBackground', 'json': 'tabJson' };
+
+      document.querySelectorAll('.admin-tab')[tabsMap[tabName]].classList.add('active');
+      document.getElementById(contentsMap[tabName]).classList.add('active');
+    }
+
+    function updateSettingsLive() {
+      siteData.settings.themeMode = document.getElementById('settingThemeMode').value;
+      siteData.settings.colorTheme = document.getElementById('settingColorTheme').value;
+      siteData.settings.moreTitle = document.getElementById('settingMoreTitle').value || "Mehr Links";
+      saveData();
+      render();
+    }
+
+    function moveLink(index, direction) {
+      const newIndex = index + direction;
+      if (newIndex < 0 || newIndex >= siteData.links.length) return;
+      const temp = siteData.links[index];
+      siteData.links[index] = siteData.links[newIndex];
+      siteData.links[newIndex] = temp;
+      saveData();
+      render();
+    }
+
+    function updateProfileLive() {
+      siteData.profile.name = document.getElementById('inputName').value;
+      siteData.profile.bio = document.getElementById('inputBio').value;
+      siteData.profile.avatar = document.getElementById('inputAvatar').value;
+      siteData.profile.banner = document.getElementById('inputBanner').value;
+      saveData();
+      render();
+    }
+
+    function updateBackgroundLive() {
+      siteData.background.image = document.getElementById('inputBgImage').value;
+      siteData.background.color = document.getElementById('inputBgColor').value;
+      siteData.background.blur = parseInt(document.getElementById('inputBgBlur').value, 10);
+      saveData();
+      render();
+    }
+
+    // ---------- Bild-Cropper Logik ----------
+    function openCropper(file, targetType) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          cropState.img = img;
+          cropState.targetType = targetType;
+          cropState.zoom = 1;
+          cropState.offsetX = 0;
+          cropState.offsetY = 0;
+
+          if (targetType === 'avatar') {
+            cropState.aspect = 1;
+            cropState.outW = 512;
+            cropState.outH = 512;
+            document.getElementById('cropModalTitle').textContent = 'Profilbild zuschneiden';
+          } else if (targetType === 'banner') {
+            cropState.aspect = 4.2;
+            cropState.outW = 920;
+            cropState.outH = 220;
+            document.getElementById('cropModalTitle').textContent = 'Haupt-Banner zuschneiden';
+          } else if (targetType === 'linkBanner') {
+            cropState.aspect = 4.5;
+            cropState.outW = 800;
+            cropState.outH = 180;
+            document.getElementById('cropModalTitle').textContent = 'Link-Bild zuschneiden (Fade Rechts → Links)';
+          } else {
+            cropState.aspect = 16 / 9;
+            cropState.outW = 1280;
+            cropState.outH = 720;
+            document.getElementById('cropModalTitle').textContent = 'Hintergrundbild zuschneiden';
+          }
+
+          document.getElementById('cropZoomSlider').value = '1';
+          document.getElementById('cropModal').classList.add('open');
+          resizeCropCanvas();
+          drawCropCanvas();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function closeCropModal() {
+      document.getElementById('cropModal').classList.remove('open');
+      cropState.img = null;
+    }
+
+    function resizeCropCanvas() {
+      const stage = document.getElementById('cropStage');
+      const canvas = document.getElementById('cropCanvas');
+      canvas.width = stage.clientWidth || 420;
+      canvas.height = stage.clientHeight || 290;
+    }
+
+    function getCropBox(cw, ch) {
+      const pad = 28;
+      const maxW = cw - pad * 2;
+      const maxH = ch - pad * 2;
+      let bw = maxW;
+      let bh = bw / cropState.aspect;
+      if (bh > maxH) {
+        bh = maxH;
+        bw = bh * cropState.aspect;
+      }
+      return {
+        x: (cw - bw) / 2,
+        y: (ch - bh) / 2,
+        w: bw,
+        h: bh
+      };
+    }
+
+    function drawCropCanvas() {
+      const canvas = document.getElementById('cropCanvas');
+      const ctx = canvas.getContext('2d');
+      const cw = canvas.width;
+      const ch = canvas.height;
+      ctx.clearRect(0, 0, cw, ch);
+
+      if (!cropState.img) return;
+      const box = getCropBox(cw, ch);
+      const baseScale = Math.max(box.w / cropState.img.width, box.h / cropState.img.height);
+      const scale = baseScale * cropState.zoom;
+      const drawW = cropState.img.width * scale;
+      const drawH = cropState.img.height * scale;
+
+      const maxOffX = Math.max(0, (drawW - box.w) / 2);
+      const maxOffY = Math.max(0, (drawH - box.h) / 2);
+      cropState.offsetX = Math.max(-maxOffX, Math.min(maxOffX, cropState.offsetX));
+      cropState.offsetY = Math.max(-maxOffY, Math.min(maxOffY, cropState.offsetY));
+
+      const dx = cw / 2 - drawW / 2 + cropState.offsetX;
+      const dy = ch / 2 - drawH / 2 + cropState.offsetY;
+
+      ctx.drawImage(cropState.img, dx, dy, drawW, drawH);
+
+      // Dunkle Maske außerhalb des Crop-Rahmens
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.58)';
+      ctx.beginPath();
+      ctx.rect(0, 0, cw, ch);
+      ctx.rect(box.x, box.y, box.w, box.h);
+      ctx.fill('evenodd');
+
+      // Rahmen
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(box.x, box.y, box.w, box.h);
+    }
+
+    function onCropZoomChange() {
+      cropState.zoom = parseFloat(document.getElementById('cropZoomSlider').value);
+      drawCropCanvas();
+    }
+
+    function applyCrop() {
+      if (!cropState.img) return;
+      const canvas = document.getElementById('cropCanvas');
+      const cw = canvas.width;
+      const ch = canvas.height;
+      const box = getCropBox(cw, ch);
+
+      const baseScale = Math.max(box.w / cropState.img.width, box.h / cropState.img.height);
+      const scale = baseScale * cropState.zoom;
+      const drawW = cropState.img.width * scale;
+      const drawH = cropState.img.height * scale;
+      const dx = cw / 2 - drawW / 2 + cropState.offsetX;
+      const dy = ch / 2 - drawH / 2 + cropState.offsetY;
+
+      const srcX = (box.x - dx) / scale;
+      const srcY = (box.y - dy) / scale;
+      const srcW = box.w / scale;
+      const srcH = box.h / scale;
+
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = cropState.outW;
+      outCanvas.height = cropState.outH;
+      const octx = outCanvas.getContext('2d');
+      octx.drawImage(cropState.img, srcX, srcY, srcW, srcH, 0, 0, cropState.outW, cropState.outH);
+
+      const resultDataUrl = outCanvas.toDataURL('image/jpeg', 0.88);
+      const t = cropState.targetType;
+
+      if (t === 'avatar') {
+        siteData.profile.avatar = resultDataUrl;
+        document.getElementById('inputAvatar').value = resultDataUrl;
+        updateProfileLive();
+      } else if (t === 'banner') {
+        siteData.profile.banner = resultDataUrl;
+        document.getElementById('inputBanner').value = resultDataUrl;
+        updateProfileLive();
+      } else if (t === 'background') {
+        siteData.background.image = resultDataUrl;
+        document.getElementById('inputBgImage').value = resultDataUrl;
+        updateBackgroundLive();
+      } else if (t === 'linkBanner') {
+        tempLinkBannerBase64 = resultDataUrl;
+        document.getElementById('newLinkBanner').value = resultDataUrl;
+      }
+
+      closeCropModal();
+      showToast('Bild erfolgreich zugeschnitten!');
+    }
+
+    function initCropPointerEvents() {
+      const stage = document.getElementById('cropStage');
+
+      stage.addEventListener('mousedown', (e) => {
+        cropState.dragging = true;
+        cropState.lastX = e.clientX;
+        cropState.lastY = e.clientY;
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!cropState.dragging) return;
+        cropState.offsetX += e.clientX - cropState.lastX;
+        cropState.offsetY += e.clientY - cropState.lastY;
+        cropState.lastX = e.clientX;
+        cropState.lastY = e.clientY;
+        drawCropCanvas();
+      });
+      window.addEventListener('mouseup', () => {
+        cropState.dragging = false;
+      });
+
+      stage.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          cropState.dragging = true;
+          cropState.lastX = e.touches[0].clientX;
+          cropState.lastY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+      stage.addEventListener('touchmove', (e) => {
+        if (!cropState.dragging || e.touches.length !== 1) return;
+        cropState.offsetX += e.touches[0].clientX - cropState.lastX;
+        cropState.offsetY += e.touches[0].clientY - cropState.lastY;
+        cropState.lastX = e.touches[0].clientX;
+        cropState.lastY = e.touches[0].clientY;
+        drawCropCanvas();
+      }, { passive: true });
+      stage.addEventListener('touchend', () => {
+        cropState.dragging = false;
+      });
+
+      window.addEventListener('resize', () => {
+        if (document.getElementById('cropModal').classList.contains('open')) {
+          resizeCropCanvas();
+          drawCropCanvas();
+        }
+      });
+    }
+
+    function uploadImage(event, targetType) {
+      const file = event.target.files[0];
+      if (!file) return;
+      openCropper(file, targetType);
+      event.target.value = '';
+    }
+
+    function uploadLinkBannerImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      openCropper(file, 'linkBanner');
+      event.target.value = '';
+    }
+
+    function startEditLink(index) {
+      editingIndex = index;
+      const link = siteData.links[index];
+      document.getElementById('newLinkTitle').value = link.title || '';
+      document.getElementById('newLinkUrl').value = link.url || '';
+      document.getElementById('newLinkIcon').value = link.icon || 'link';
+      document.getElementById('newLinkBanner').value = link.banner || '';
+      document.getElementById('newLinkSection').value = getLinkSection(link);
+      document.getElementById('newLinkFeatured').checked = !!link.featured;
+      tempLinkBannerBase64 = link.banner || '';
+
+      document.getElementById('formSectionTitle').textContent = `Link bearbeiten (#${index + 1})`;
+      document.getElementById('saveLinkBtn').innerHTML = `<span class="material-symbols-outlined">save</span> Link aktualisieren`;
+      document.getElementById('cancelEditBtn').style.display = 'block';
+    }
+
+    function cancelEdit() {
+      editingIndex = null;
+      document.getElementById('newLinkTitle').value = '';
+      document.getElementById('newLinkUrl').value = '';
+      document.getElementById('newLinkIcon').value = 'link';
+      document.getElementById('newLinkBanner').value = '';
+      document.getElementById('newLinkSection').value = 'main';
+      document.getElementById('newLinkFeatured').checked = false;
+      tempLinkBannerBase64 = '';
+
+      document.getElementById('formSectionTitle').textContent = 'Neuen Link hinzufügen';
+      document.getElementById('saveLinkBtn').innerHTML = `<span class="material-symbols-outlined">add</span> Link hinzufügen`;
+      document.getElementById('cancelEditBtn').style.display = 'none';
+    }
+
+    function saveLink() {
+      const title = document.getElementById('newLinkTitle').value.trim();
+      const url = document.getElementById('newLinkUrl').value.trim();
+      const icon = document.getElementById('newLinkIcon').value;
+      const section = document.getElementById('newLinkSection').value;
+      const featured = document.getElementById('newLinkFeatured').checked;
+      const banner = document.getElementById('newLinkBanner').value.trim() || tempLinkBannerBase64;
+
+      if (!title || !url) {
+        showToast('Bitte Titel und URL eingeben.');
+        return;
+      }
+
+      if (!siteData.links) siteData.links = [];
+      const payload = {
+        title,
+        url,
+        icon,
+        featured,
+        banner,
+        section,
+        onlyInFooter: section === 'footer'
+      };
+
+      if (editingIndex !== null) {
+        siteData.links[editingIndex] = payload;
+        cancelEdit();
+        showToast('Link aktualisiert!');
+      } else {
+        siteData.links.push(payload);
+        cancelEdit();
+        showToast('Link hinzugefügt!');
+      }
+
+      saveData();
+      render();
+    }
+
+    function deleteLink(index) {
+      if (editingIndex === index) cancelEdit();
+      siteData.links.splice(index, 1);
+      saveData();
+      render();
+      showToast('Link gelöscht.');
+    }
+
+    async function fetchFromGitHub() {
+      const rawUrl = "https://raw.githubusercontent.com/Cr4xx0Dev/Bio/c58dee217d0e3aeea5eadbc0fa0b8da4b90d48cd/link-hub-config.json";
+      try {
+        const response = await fetch(rawUrl);
+        if (!response.ok) throw new Error('Netzwerk-Antwort war nicht ok');
+        const data = await response.json();
+        if (data && data.links && data.profile) {
+          siteData = data;
+          if (!siteData.settings.moreTitle) siteData.settings.moreTitle = "Mehr Links";
+          siteData.links.forEach(l => {
+            if (!l.section) l.section = l.onlyInFooter ? 'footer' : 'main';
+          });
+          saveData();
+          render();
+          showToast('Konfiguration von GitHub geladen!');
+        } else {
+          showToast('GitHub JSON-Struktur ist ungültig.');
+        }
+      } catch (err) {
+        showToast('Fehler beim Laden von GitHub.');
+      }
+    }
+
+    function exportJSON() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(siteData, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", "link-hub-config.json");
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+      showToast('JSON exportiert!');
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && parsed.links && parsed.profile) {
+            siteData = parsed;
+            if (!siteData.settings.moreTitle) siteData.settings.moreTitle = "Mehr Links";
+            siteData.links.forEach(l => {
+              if (!l.section) l.section = l.onlyInFooter ? 'footer' : 'main';
+            });
+            saveData();
+            render();
+            showToast('Konfiguration importiert!');
+          } else {
+            showToast('Ungültiges JSON-Format.');
+          }
+        } catch (err) {
+          showToast('Fehler beim Lesen der JSON-Datei.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    initCropPointerEvents();
+    loadData();
+    render();
+  </script>
+</body>
+</html>
